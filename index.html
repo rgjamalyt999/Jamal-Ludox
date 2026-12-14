@@ -3,125 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JAMAL LUDOX — Elite Ludo Arena</title>
+<title>JAMAL LUDOX — Royal Crystal Edition</title>
 <style>
   :root {
-    --bg: #05070b;
-    --panel: rgba(14, 20, 30, 0.85);
-    --border: rgba(0, 245, 212, 0.28);
-    --cyan: #00f5d4;
-    --green: #00ff88;
-    --red: #ff2a55;
-    --yellow: #ffd000;
-    --blue: #00a8ff;
-    --text: #eaf6ff;
+    --bg-base: #16131a;
+    --glass-light: rgba(255, 250, 240, 0.14);
+    --glass-card: rgba(255, 248, 235, 0.16);
+    --glass-border: rgba(255, 223, 128, 0.55);
+    --gold: #ffd54f;
+    --gold-deep: #ffb300;
+    --pearl: #fff9eb;
+    --red: #ff2e55;
+    --green: #00c853;
+    --yellow: #ffab00;
+    --blue: #0091ea;
+    --text-main: #fffdf7;
+    --text-sub: #f3e5c8;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   body {
-    background: radial-gradient(circle at top, #0d1624 0%, var(--bg) 70%);
-    color: var(--text);
+    background: linear-gradient(145deg, #241b2f 0%, #3a2638 42%, #2a1f2d 100%);
+    color: var(--text-main);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 8px 14px;
-    overflow-x: hidden;
+    padding: 8px 8px 12px;
+    overflow: hidden;
+    position: relative;
   }
 
-  /* Header */
-  header {
+  #royalBg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 460px;
+    min-height: calc(100vh - 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* Royal Crystal Glass Header */
+  header {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 14px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 20px rgba(0, 245, 212, 0.12);
+    padding: 9px 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 224, 150, 0.1));
+    border: 1px solid var(--glass-border);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.48);
+    border-radius: 18px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
   }
 
-  .brand h1 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    background: linear-gradient(90deg, var(--cyan), var(--green));
+  .crown-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.4), rgba(255, 255, 255, 0.22));
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.35);
+  }
+
+  .brand-text h1 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, #ffe082, #ffca28);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
   }
 
-  .hdr-btns { display: flex; gap: 8px; }
+  .brand-text span {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 1.6px;
+    color: var(--pearl);
+    opacity: 0.88;
+    text-transform: uppercase;
+  }
 
-  .icon-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border);
-    color: var(--cyan);
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
+  .hdr-btns { display: flex; gap: 7px; }
+
+  .glass-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 230, 150, 0.55);
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
     cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35);
     transition: 0.2s;
   }
-  .icon-btn:active { transform: scale(0.94); }
+  .glass-btn:active { transform: scale(0.93); }
 
-  /* Player HUD Bars */
+  /* Light Frosted Glass Player Cards */
   .hud-row {
     width: 100%;
-    max-width: 460px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 6px 0;
   }
 
   .p-card {
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    padding: 8px 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 240, 210, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 15px;
+    padding: 8px 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: all 0.25s ease;
-    opacity: 0.55;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    opacity: 0.62;
+    position: relative;
+    overflow: hidden;
   }
 
   .p-card.active {
     opacity: 1;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 225, 140, 0.16));
+    border: 1.5px solid var(--pcolor);
+    box-shadow: 0 0 22px var(--glow), inset 0 0 14px rgba(255, 255, 255, 0.25);
     transform: translateY(-1px);
-    box-shadow: 0 0 16px var(--glow, rgba(0,245,212,0.4));
-    border-color: var(--pcolor);
   }
 
-  .p-info { display: flex; flex-direction: column; gap: 2px; }
-  .p-name { font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .p-score { font-size: 0.72rem; color: #9fb3c8; }
+  .p-card.active::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.28), transparent);
+    animation: cardShimmer 2.4s infinite;
+  }
 
-  /* Board Container */
-  .board-wrap {
+  @keyframes cardShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .p-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  .gem-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .p-score {
+    font-size: 0.71rem;
+    color: var(--text-sub);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .p-crown-count {
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #ffe082;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+  }
+
+  /* Crystal Transparent Light-Glass Ludo Board */
+  .board-frame {
     position: relative;
-    width: min(94vw, 440px);
-    height: min(94vw, 440px);
-    background: #101722;
-    border: 2px solid var(--cyan);
-    border-radius: 14px;
-    padding: 4px;
-    box-shadow: 0 0 28px rgba(0, 245, 212, 0.22);
+    width: min(94vw, 435px);
+    height: min(94vw, 435px);
+    padding: 8px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 224, 140, 0.16), rgba(255, 255, 255, 0.12));
+    border: 1.5px solid rgba(255, 230, 150, 0.75);
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.38),
+      inset 0 1px 2px rgba(255, 255, 255, 0.6),
+      inset 0 0 24px rgba(255, 215, 0, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
   }
 
   .board {
@@ -130,212 +237,310 @@
     display: grid;
     grid-template-columns: repeat(15, 1fr);
     grid-template-rows: repeat(15, 1fr);
-    background: #1b2432;
-    border-radius: 10px;
+    background: rgba(255, 252, 245, 0.22);
+    border-radius: 17px;
     overflow: hidden;
     position: relative;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.25);
   }
 
+  /* Translucent Pearl-Glass Cells */
   .cell {
-    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    border: 0.5px solid rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    font-size: 0.65rem;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
   }
 
-  .cell.red-path { background: rgba(255, 42, 85, 0.85); }
-  .cell.green-path { background: rgba(0, 255, 136, 0.8); }
-  .cell.yellow-path { background: rgba(255, 208, 0, 0.85); }
-  .cell.blue-path { background: rgba(0, 168, 255, 0.85); }
+  .cell.red-path {
+    background: linear-gradient(135deg, rgba(255, 46, 85, 0.78), rgba(255, 95, 125, 0.65));
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+  .cell.green-path {
+    background: linear-gradient(135deg, rgba(0, 200, 83, 0.75), rgba(80, 235, 140, 0.62));
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+  .cell.yellow-path {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.82), rgba(255, 224, 102, 0.68));
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  }
+  .cell.blue-path {
+    background: linear-gradient(135deg, rgba(0, 145, 234, 0.78), rgba(79, 195, 247, 0.65));
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+
   .cell.safe::after {
     content: "★";
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 0.85rem;
+    color: #fff;
+    font-size: 0.92rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 8px rgba(255, 215, 0, 0.9);
     position: absolute;
     pointer-events: none;
   }
 
-  /* 6x6 Base Yards */
+  /* Light Frosted Translucent Yards */
   .yard {
     position: absolute;
     width: 40%;
     height: 40%;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 9px;
     z-index: 2;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
-  .yard.red { top: 0; left: 0; background: var(--red); }
-  .yard.green { top: 0; right: 0; background: var(--green); }
-  .yard.yellow { bottom: 0; right: 0; background: var(--yellow); }
-  .yard.blue { bottom: 0; left: 0; background: var(--blue); }
+
+  .yard.red {
+    top: 0; left: 0;
+    background: linear-gradient(135deg, rgba(255, 46, 85, 0.65), rgba(255, 110, 135, 0.42));
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .yard.green {
+    top: 0; right: 0;
+    background: linear-gradient(225deg, rgba(0, 200, 83, 0.62), rgba(105, 240, 174, 0.38));
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .yard.yellow {
+    bottom: 0; right: 0;
+    background: linear-gradient(315deg, rgba(255, 193, 7, 0.68), rgba(255, 235, 130, 0.42));
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .yard.blue {
+    bottom: 0; left: 0;
+    background: linear-gradient(45deg, rgba(0, 145, 234, 0.65), rgba(100, 210, 255, 0.42));
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+  }
 
   .yard-inner {
     width: 100%;
     height: 100%;
-    background: #0c121c;
-    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(255, 250, 240, 0.16));
+    border-radius: 17px;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      inset 0 2px 10px rgba(255, 255, 255, 0.45),
+      0 6px 18px rgba(0, 0, 0, 0.16);
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     place-items: center;
     padding: 8px;
     gap: 8px;
-    border: 2px solid rgba(255,255,255,0.25);
   }
 
   .slot {
-    width: 72%;
-    height: 72%;
+    width: 74%;
+    height: 74%;
     border-radius: 50%;
-    border: 2px dashed rgba(255,255,255,0.28);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12));
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(255, 255, 255, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* Center Home Crown */
+  /* Center Crystal Prism Home */
   .center-home {
     position: absolute;
     top: 40%;
     left: 40%;
     width: 20%;
     height: 20%;
-    z-index: 2;
+    z-index: 3;
     background: conic-gradient(
       from 45deg,
-      var(--green) 0deg 90deg,
-      var(--yellow) 90deg 180deg,
-      var(--blue) 180deg 270deg,
-      var(--red) 270deg 360deg
+      rgba(0, 200, 83, 0.85) 0deg 90deg,
+      rgba(255, 193, 7, 0.88) 90deg 180deg,
+      rgba(0, 145, 234, 0.85) 180deg 270deg,
+      rgba(255, 46, 85, 0.88) 270deg 360deg
     );
-    border: 2px solid #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .center-home span {
-    background: #070b12;
-    color: var(--cyan);
-    font-size: 0.7rem;
-    font-weight: 900;
-    padding: 3px 5px;
-    border-radius: 6px;
-    border: 1px solid var(--cyan);
+
+  .center-medallion {
+    width: 68%;
+    height: 68%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff8e1, #ffd54f);
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   }
 
-  /* Tokens */
+  /* 3D Royal Jewel Tokens */
   .token {
-    width: 78%;
-    height: 78%;
-    max-width: 24px;
-    max-height: 24px;
+    width: 82%;
+    height: 82%;
+    max-width: 25px;
+    max-height: 25px;
     border-radius: 50%;
-    border: 2.5px solid #fff;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.65), inset 0 -2px 4px rgba(0,0,0,0.4);
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62rem;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.45),
+      inset 0 2px 4px rgba(255, 255, 255, 0.8),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.35);
     z-index: 10;
     cursor: pointer;
-    transition: transform 0.18s ease;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     position: relative;
   }
 
-  .token.red { background: radial-gradient(circle at 30% 30%, #ff7a95, var(--red)); }
-  .token.green { background: radial-gradient(circle at 30% 30%, #80ffc4, var(--green)); }
-  .token.yellow { background: radial-gradient(circle at 30% 30%, #ffe980, var(--yellow)); }
-  .token.blue { background: radial-gradient(circle at 30% 30%, #80d4ff, var(--blue)); }
+  .token::after {
+    content: "♛";
+    line-height: 1;
+  }
+
+  .token.red { background: radial-gradient(circle at 32% 28%, #ff9eb0, var(--red) 62%, #b00024); }
+  .token.green { background: radial-gradient(circle at 32% 28%, #b9f6ca, var(--green) 62%, #00702e); }
+  .token.yellow { background: radial-gradient(circle at 32% 28%, #fff9c4, var(--yellow) 62%, #b27800); color: #3d2800; }
+  .token.blue { background: radial-gradient(circle at 32% 28%, #b3e5fc, var(--blue) 62%, #005792); }
 
   .token.movable {
-    animation: pulseToken 0.75s infinite alternate;
-    z-index: 20;
-    box-shadow: 0 0 12px #fff, 0 0 18px var(--cyan);
+    animation: royalPulse 0.68s infinite alternate;
+    z-index: 25;
+    border-color: #fff59d;
+    box-shadow: 0 0 14px #fff, 0 0 22px var(--gold);
   }
 
-  @keyframes pulseToken {
-    from { transform: scale(1); }
-    to { transform: scale(1.28); }
+  @keyframes royalPulse {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.32) translateY(-2px); }
   }
 
-  /* Multi-token stacking on same square */
-  .cell .token { width: 65%; height: 65%; margin: -2px; }
+  .cell .token { width: 68%; height: 68%; margin: -2px; }
 
-  /* Bottom Dice & Status Dock */
+  /* Bottom Royal Light-Glass Control Dock */
   .dock {
     width: 100%;
-    max-width: 460px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 230, 170, 0.12));
+    border: 1.5px solid rgba(255, 230, 150, 0.65);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
     padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
   }
 
-  .status-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
+  .status-box { flex: 1; }
 
   .turn-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--cyan);
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
   }
 
   .log-msg {
-    font-size: 0.78rem;
-    color: #b8c7d9;
-    min-height: 18px;
+    font-size: 0.77rem;
+    color: var(--pearl);
+    margin-top: 3px;
+    min-height: 17px;
+    font-weight: 500;
   }
 
-  .dice-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #111c2d, #09101a);
-    border: 2px solid var(--cyan);
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 900;
+  /* 3D Dice Container */
+  .dice-pad {
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 215, 0, 0.22));
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
-    transition: 0.15s;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    perspective: 400px;
+    transition: 0.2s;
   }
 
-  .dice-btn:disabled {
-    opacity: 0.45;
+  .dice-pad:disabled {
+    opacity: 0.48;
     cursor: not-allowed;
     box-shadow: none;
   }
 
-  .dice-btn.rolling {
-    animation: shakeDice 0.35s infinite linear;
+  .cube {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.3, 1.2);
   }
 
-  @keyframes shakeDice {
-    0% { transform: rotate(0deg) scale(1.08); }
-    25% { transform: rotate(18deg) scale(1.12); }
-    50% { transform: rotate(0deg) scale(1.08); }
-    75% { transform: rotate(-18deg) scale(1.12); }
-    100% { transform: rotate(0deg) scale(1.08); }
+  .cube.rolling {
+    animation: cubeSpin 0.36s infinite linear;
   }
 
-  /* Modal Overlay */
+  @keyframes cubeSpin {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+  }
+
+  .face {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffffff, #f3e9d2);
+    border: 1.5px solid #ffd54f;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.15);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 5px;
+    place-items: center;
+  }
+
+  .pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2b2118;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
+  }
+  .pip.red-pip { background: #e51c38; width: 9px; height: 9px; }
+
+  .face.f1 { transform: rotateY(0deg) translateZ(22px); }
+  .face.f6 { transform: rotateY(180deg) translateZ(22px); }
+  .face.f2 { transform: rotateY(90deg) translateZ(22px); }
+  .face.f5 { transform: rotateY(-90deg) translateZ(22px); }
+  .face.f3 { transform: rotateX(90deg) translateZ(22px); }
+  .face.f4 { transform: rotateX(-90deg) translateZ(22px); }
+
+  /* Royal Pearl-Gold Frosted Glass Mode Modal */
   .modal {
     position: fixed;
     inset: 0;
-    background: rgba(3, 6, 12, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(28, 20, 34, 0.45);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     z-index: 100;
     display: flex;
     align-items: center;
@@ -348,148 +553,351 @@
   .modal-card {
     width: 100%;
     max-width: 380px;
-    background: #0d1420;
-    border: 1.5px solid var(--cyan);
-    border-radius: 20px;
-    padding: 22px 18px;
+    background: linear-gradient(155deg, rgba(255, 252, 245, 0.28), rgba(255, 224, 145, 0.16));
+    border: 1.5px solid rgba(255, 235, 175, 0.8);
+    border-top: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    padding: 28px 20px;
     text-align: center;
-    box-shadow: 0 0 35px rgba(0, 245, 212, 0.25);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.42),
+      inset 0 1px 2px rgba(255, 255, 255, 0.65);
+  }
+
+  .modal-card .big-crown {
+    font-size: 2.7rem;
+    filter: drop-shadow(0 4px 12px rgba(255, 193, 7, 0.65));
+    margin-bottom: 6px;
   }
 
   .modal-card h2 {
-    font-size: 1.5rem;
-    background: linear-gradient(90deg, var(--cyan), var(--green));
+    font-size: 1.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, #ffe082, #ffca28);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.25);
     margin-bottom: 6px;
   }
 
   .modal-card p {
-    font-size: 0.85rem;
-    color: #9fb3c8;
-    margin-bottom: 18px;
+    font-size: 0.83rem;
+    color: #fff6e0;
+    margin-bottom: 20px;
+    font-weight: 500;
   }
 
   .mode-btn {
     width: 100%;
-    padding: 13px;
-    margin-bottom: 10px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(0, 245, 212, 0.08);
+    padding: 14px;
+    margin-bottom: 11px;
+    border-radius: 15px;
+    border: 1.5px solid rgba(255, 245, 210, 0.7);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 215, 0, 0.18));
     color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: 0.2s;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: 0.22s;
   }
 
   .mode-btn:hover, .mode-btn:active {
-    background: linear-gradient(90deg, var(--cyan), var(--green));
-    color: #041014;
+    background: linear-gradient(90deg, #ffe082, #ffca28);
+    color: #2c1d05;
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 202, 40, 0.55);
   }
 
-  .footer-credit {
-    font-size: 0.7rem;
-    color: #627d98;
-    letter-spacing: 0.8px;
+  .footer-tag {
+    font-size: 0.66rem;
+    letter-spacing: 1.4px;
+    color: rgba(255, 245, 215, 0.8);
+    text-transform: uppercase;
+    font-weight: 600;
   }
 </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <div class="brand">
-      <span style="font-size:1.3rem;">👑</span>
-      <h1>JAMAL LUDOX</h1>
-    </div>
-    <div class="hdr-btns">
-      <button class="icon-btn" id="soundToggle" onclick="toggleSound()">🔊 SFX</button>
-      <button class="icon-btn" onclick="openMenu()">⚙️ Mode</button>
-    </div>
-  </header>
+  <!-- Animated Royal Champagne & Pearl Light Canvas -->
+  <canvas id="royalBg"></canvas>
 
-  <!-- Top Players HUD -->
-  <div class="hud-row">
-    <div class="p-card" id="hud-red" style="--pcolor: var(--red); --glow: rgba(255,42,85,0.45);">
-      <div class="p-info">
-        <div class="p-name"><span class="dot" style="background:var(--red)"></span> <span id="name-red">Jamal (Red)</span></div>
-        <div class="p-score" id="score-red">Home: 0/4</div>
+  <div class="app-shell">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="crown-logo">👑</div>
+        <div class="brand-text">
+          <h1>JAMAL LUDOX</h1>
+          <span>Royal Crystal Glass</span>
+        </div>
       </div>
-      <span id="badge-red" style="font-size:1.1rem;">🔴</span>
+      <div class="hdr-btns">
+        <button class="glass-btn" id="soundToggle" onclick="toggleSound()">🔊 SFX</button>
+        <button class="glass-btn" onclick="openMenu()">⚔️ Mode</button>
+      </div>
+    </header>
+
+    <!-- Top Players HUD -->
+    <div class="hud-row">
+      <div class="p-card" id="hud-red" style="--pcolor: var(--red); --glow: rgba(255,46,85,0.5);">
+        <div>
+          <div class="p-name"><span class="gem-dot" style="background:var(--red); color:var(--red);"></span> <span id="name-red">Jamal</span></div>
+          <div class="p-score" id="score-red">Home: 0/4</div>
+        </div>
+        <div class="p-crown-count" id="crown-red">0♛</div>
+      </div>
+
+      <div class="p-card" id="hud-green" style="--pcolor: var(--green); --glow: rgba(0,200,83,0.5);">
+        <div>
+          <div class="p-name"><span class="gem-dot" style="background:var(--green); color:var(--green);"></span> <span id="name-green">Player 2</span></div>
+          <div class="p-score" id="score-green">Home: 0/4</div>
+        </div>
+        <div class="p-crown-count" id="crown-green">0♛</div>
+      </div>
     </div>
 
-    <div class="p-card" id="hud-green" style="--pcolor: var(--green); --glow: rgba(0,255,136,0.45);">
-      <div class="p-info">
-        <div class="p-name"><span class="dot" style="background:var(--green)"></span> <span id="name-green">Player 2</span></div>
-        <div class="p-score" id="score-green">Home: 0/4</div>
+    <!-- Frosted Light-Glass Ludo Board -->
+    <div class="board-frame">
+      <div class="board" id="board"></div>
+
+      <!-- 4 Light Frosted Glass Yards -->
+      <div class="yard red"><div class="yard-inner" id="yard-red"></div></div>
+      <div class="yard green"><div class="yard-inner" id="yard-green"></div></div>
+      <div class="yard blue"><div class="yard-inner" id="yard-blue"></div></div>
+      <div class="yard yellow"><div class="yard-inner" id="yard-yellow"></div></div>
+
+      <!-- Center Royal Medallion -->
+      <div class="center-home">
+        <div class="center-medallion">👑</div>
       </div>
-      <span id="badge-green" style="font-size:1.1rem;">🟢</span>
     </div>
+
+    <!-- Bottom Players HUD -->
+    <div class="hud-row">
+      <div class="p-card" id="hud-blue" style="--pcolor: var(--blue); --glow: rgba(0,145,234,0.5);">
+        <div>
+          <div class="p-name"><span class="gem-dot" style="background:var(--blue); color:var(--blue);"></span> <span id="name-blue">Player 4</span></div>
+          <div class="p-score" id="score-blue">Home: 0/4</div>
+        </div>
+        <div class="p-crown-count" id="crown-blue">0♛</div>
+      </div>
+
+      <div class="p-card" id="hud-yellow" style="--pcolor: var(--yellow); --glow: rgba(255,171,0,0.5);">
+        <div>
+          <div class="p-name"><span class="gem-dot" style="background:var(--yellow); color:var(--yellow);"></span> <span id="name-yellow">Smart AI</span></div>
+          <div class="p-score" id="score-yellow">Home: 0/4</div>
+        </div>
+        <div class="p-crown-count" id="crown-yellow">0♛</div>
+      </div>
+    </div>
+
+    <!-- Bottom Frosted Glass Dock & 3D Dice -->
+    <div class="dock">
+      <div class="status-box">
+        <div class="turn-title" id="turnTitle">JAMAL LUDOX</div>
+        <div class="log-msg" id="logMsg">Select a royal battle mode to begin!</div>
+      </div>
+
+      <button class="dice-pad" id="diceBtn" onclick="rollDice()" disabled>
+        <div class="cube" id="diceCube">
+          <div class="face f1">
+            <span></span><span></span><span></span>
+            <span></span><span class="pip red-pip"></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <div class="face f2">
+            <span class="pip"></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span class="pip"></span>
+          </div>
+          <div class="face f3">
+            <span class="pip"></span><span></span><span></span>
+            <span></span><span class="pip"></span><span></span>
+            <span></span><span></span><span class="pip"></span>
+          </div>
+          <div class="face f4">
+            <span class="pip"></span><span></span><span class="pip"></span>
+            <span></span><span></span><span></span>
+            <span class="pip"></span><span></span><span class="pip"></span>
+          </div>
+          <div class="face f5">
+            <span class="pip"></span><span></span><span class="pip"></span>
+            <span></span><span class="pip"></span><span></span>
+            <span class="pip"></span><span></span><span class="pip"></span>
+          </div>
+          <div class="face f6">
+            <span class="pip"></span><span></span><span class="pip"></span>
+            <span class="pip"></span><span></span><span class="pip"></span>
+            <span class="pip"></span><span></span><span class="pip"></span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="footer-tag">👑 JAMAL LUDOX • CRYSTAL GLASS EDITION</div>
   </div>
 
-  <!-- 15x15 Ludo Board -->
-  <div class="board-wrap">
-    <div class="board" id="board"></div>
-
-    <!-- 4 Colored Yards -->
-    <div class="yard red"><div class="yard-inner" id="yard-red"></div></div>
-    <div class="yard green"><div class="yard-inner" id="yard-green"></div></div>
-    <div class="yard blue"><div class="yard-inner" id="yard-blue"></div></div>
-    <div class="yard yellow"><div class="yard-inner" id="yard-yellow"></div></div>
-
-    <!-- Center Home -->
-    <div class="center-home"><span>LUDOX</span></div>
-  </div>
-
-  <!-- Bottom Players HUD -->
-  <div class="hud-row">
-    <div class="p-card" id="hud-blue" style="--pcolor: var(--blue); --glow: rgba(0,168,255,0.45);">
-      <div class="p-info">
-        <div class="p-name"><span class="dot" style="background:var(--blue)"></span> <span id="name-blue">Player 4</span></div>
-        <div class="p-score" id="score-blue">Home: 0/4</div>
-      </div>
-      <span id="badge-blue" style="font-size:1.1rem;">🔵</span>
-    </div>
-
-    <div class="p-card" id="hud-yellow" style="--pcolor: var(--yellow); --glow: rgba(255,208,0,0.45);">
-      <div class="p-info">
-        <div class="p-name"><span class="dot" style="background:var(--yellow)"></span> <span id="name-yellow">Smart AI</span></div>
-        <div class="p-score" id="score-yellow">Home: 0/4</div>
-      </div>
-      <span id="badge-yellow" style="font-size:1.1rem;">🟡</span>
-    </div>
-  </div>
-
-  <!-- Controls & Dice Dock -->
-  <div class="dock">
-    <div class="status-box">
-      <div class="turn-title" id="turnTitle">Select Game Mode</div>
-      <div class="log-msg" id="logMsg">Welcome to JAMAL LUDOX Arena!</div>
-    </div>
-    <button class="dice-btn" id="diceBtn" onclick="rollDice()" disabled>🎲</button>
-  </div>
-
-  <div class="footer-credit">POWERED BY JAMAL LUDOX ENGINE • v2.0</div>
-
-  <!-- Start / Mode Selection Modal -->
+  <!-- Light Frosted Crystal Mode Selection Modal -->
   <div class="modal" id="modeModal">
     <div class="modal-card">
-      <h2>👑 JAMAL LUDOX</h2>
-      <p>Choose your battle mode to start playing instantly</p>
-      <button class="mode-btn" onclick="startGame('ai')">🤖 1 vs 1 — Play vs Smart AI</button>
-      <button class="mode-btn" onclick="startGame('2p')">⚔️ 2 Players — Pass & Play</button>
-      <button class="mode-btn" onclick="startGame('4p')">🔥 4 Players — Full Arena</button>
+      <div class="big-crown">👑</div>
+      <h2>JAMAL LUDOX</h2>
+      <p>Royal Crystal Glassmorphism Edition</p>
+      <button class="mode-btn" onclick="startGame('ai')">🤖 1 vs 1 — Battle Smart AI</button>
+      <button class="mode-btn" onclick="startGame('2p')">⚔️ 2 Players — Royal Duel</button>
+      <button class="mode-btn" onclick="startGame('4p')">🔥 4 Players — Grand Arena</button>
     </div>
   </div>
 
 <script>
-  // ---------------- SOUND ENGINE (Web Audio API - No External Files Needed) ----------------
+  // ---------------- ROYAL CHAMPAGNE & GOLD SHIMMER CANVAS ----------------
+  const canvas = document.getElementById('royalBg');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let sparks = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.4 + 0.8,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -Math.random() * 0.45 - 0.15,
+      alpha: Math.random() * 0.5 + 0.3
+    });
+  }
+
+  function triggerSparks(color = '#ffd54f') {
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    for (let i = 0; i < 36; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 2;
+      sparks.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        color
+      });
+    }
+  }
+
+  function animateBg() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const g1 = ctx.createRadialGradient(canvas.width * 0.25, canvas.height * 0.28, 15, canvas.width * 0.25, canvas.height * 0.28, 280);
+    g1.addColorStop(0, 'rgba(255, 213, 79, 0.34)');
+    g1.addColorStop(1, 'transparent');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const g2 = ctx.createRadialGradient(canvas.width * 0.78, canvas.height * 0.72, 15, canvas.width * 0.78, canvas.height * 0.72, 300);
+    g2.addColorStop(0, 'rgba(255, 138, 128, 0.26)');
+    g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const g3 = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.5, 20, canvas.width * 0.5, canvas.height * 0.5, 260);
+    g3.addColorStop(0, 'rgba(255, 248, 225, 0.22)');
+    g3.addColorStop(1, 'transparent');
+    ctx.fillStyle = g3;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 236, 179, ${p.alpha})`;
+      ctx.fill();
+    });
+
+    sparks = sparks.filter(s => s.life > 0);
+    sparks.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= 0.025;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.6 * s.life, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = Math.max(0, s.life);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    requestAnimationFrame(animateBg);
+  }
+  animateBg();
+
+  // ---------------- REALISTIC PHYSICAL DICE & BOARD SOUND ENGINE ----------------
   let soundEnabled = true;
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-  function playTone(freq, type, duration, vol = 0.15) {
+  function playDiceClack(delaySec, pitchHz, volume) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime + delaySec;
+
+    const bufferSize = Math.floor(audioCtx.sampleRate * 0.028);
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+    }
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(pitchHz, now);
+    filter.Q.setValueAtTime(3.2, now);
+
+    const nGain = audioCtx.createGain();
+    nGain.gain.setValueAtTime(volume, now);
+    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(audioCtx.destination);
+    noise.start(now);
+
+    const osc = audioCtx.createOscillator();
+    const oGain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(pitchHz * 0.42, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.024);
+
+    oGain.gain.setValueAtTime(volume * 0.65, now);
+    oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+
+    osc.connect(oGain);
+    oGain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.025);
+  }
+
+  function playTone(freq, type, duration, vol = 0.14) {
     if (!soundEnabled) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
@@ -506,23 +914,26 @@
 
   const SFX = {
     roll: () => {
-      [300, 420, 520, 650].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.07, 0.12), i * 55));
+      playDiceClack(0.00, 1850, 0.35);
+      playDiceClack(0.05, 2100, 0.40);
+      playDiceClack(0.11, 1750, 0.38);
+      playDiceClack(0.17, 2250, 0.45);
+      playDiceClack(0.25, 1450, 0.55);
+      playDiceClack(0.32, 1620, 0.36);
+      playDiceClack(0.37, 1500, 0.22);
     },
-    step: () => playTone(520, 'sine', 0.08, 0.12),
+    step: () => playDiceClack(0, 1250, 0.35),
     six: () => {
-      playTone(587, 'sine', 0.12, 0.18);
-      setTimeout(() => playTone(880, 'sine', 0.22, 0.2), 110);
+      playTone(587, 'sine', 0.12, 0.16);
+      setTimeout(() => playTone(880, 'sine', 0.22, 0.2), 100);
     },
     cut: () => {
-      playTone(220, 'sawtooth', 0.15, 0.22);
-      setTimeout(() => playTone(130, 'sawtooth', 0.3, 0.25), 120);
+      playDiceClack(0, 950, 0.55);
+      playTone(210, 'sawtooth', 0.15, 0.2);
+      setTimeout(() => playTone(125, 'sawtooth', 0.3, 0.22), 110);
     },
-    home: () => {
-      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.16, 0.18), i * 90));
-    },
-    win: () => {
-      [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => playTone(f, 'square', 0.25, 0.15), i * 120));
-    }
+    home: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.16, 0.16), i * 85)),
+    win: () => [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.25, 0.16), i * 115))
   };
 
   function toggleSound() {
@@ -530,8 +941,38 @@
     document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 SFX' : '🔇 MUTE';
   }
 
-  // ---------------- BOARD COORDINATES & CONSTANTS ----------------
-  // 52-step outer clockwise path (col, row 0-indexed)
+  // ---------------- 100% FAIR UNBIASED DICE GENERATOR ----------------
+  // Uses hardware CSPRNG with rejection sampling so every face (1-6) has exact 1/6 probability
+  function getFairDiceRoll() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(1);
+      const maxValid = Math.floor(0x100000000 / 6) * 6;
+      let val;
+      do {
+        window.crypto.getRandomValues(arr);
+        val = arr[0];
+      } while (val >= maxValid);
+      return (val % 6) + 1;
+    }
+    return Math.floor(Math.random() * 6) + 1;
+  }
+
+  // ---------------- 3D CUBE ROTATION MAPPING ----------------
+  const CUBE_ROTATIONS = {
+    1: 'rotateX(0deg) rotateY(0deg)',
+    2: 'rotateX(0deg) rotateY(-90deg)',
+    3: 'rotateX(-90deg) rotateY(0deg)',
+    4: 'rotateX(90deg) rotateY(0deg)',
+    5: 'rotateX(0deg) rotateY(90deg)',
+    6: 'rotateX(0deg) rotateY(180deg)'
+  };
+
+  function setCubeFace(val) {
+    const cube = document.getElementById('diceCube');
+    cube.style.transform = CUBE_ROTATIONS[val] || CUBE_ROTATIONS[1];
+  }
+
+  // ---------------- BOARD TRACK & LOGIC ----------------
   const TRACK = [
     [1,6],[2,6],[3,6],[4,6],[5,6],
     [6,5],[6,4],[6,3],[6,2],[6,1],[6,0],
@@ -556,9 +997,7 @@
 
   const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
   const SAFE_TRACK_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
-  const DICE_FACES = ["🎲", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
-  // ---------------- GAME STATE ----------------
   let players = [];
   let turnIdx = 0;
   let diceValue = 0;
@@ -566,7 +1005,6 @@
   let consecutiveSixes = 0;
   let gameOver = false;
 
-  // Build 15x15 Grid Cells
   function initBoardGrid() {
     const boardEl = document.getElementById('board');
     boardEl.innerHTML = '';
@@ -576,13 +1014,11 @@
         cell.className = 'cell';
         cell.id = `cell-${c}-${r}`;
 
-        // Colored start & home lanes
         if ((c === 1 && r === 6) || (r === 7 && c >= 1 && c <= 5)) cell.classList.add('red-path');
         if ((c === 8 && r === 1) || (c === 7 && r >= 1 && r <= 5)) cell.classList.add('green-path');
         if ((c === 13 && r === 8) || (r === 7 && c >= 9 && c <= 13)) cell.classList.add('yellow-path');
         if ((c === 6 && r === 13) || (c === 7 && r >= 9 && r <= 13)) cell.classList.add('blue-path');
 
-        // Safe star cells
         const tIdx = TRACK.findIndex(pt => pt[0] === c && pt[1] === r);
         if (tIdx !== -1 && SAFE_TRACK_INDICES.has(tIdx)) cell.classList.add('safe');
 
@@ -622,13 +1058,14 @@
       ];
     }
 
-    // Update HUD labels
     ['red', 'green', 'yellow', 'blue'].forEach(col => {
       const p = players.find(pl => pl.color === col);
-      document.getElementById(`name-${col}`).textContent = p ? `${p.name}` : 'Inactive';
+      document.getElementById(`name-${col}`).textContent = p ? p.name : 'Inactive';
       document.getElementById(`score-${col}`).textContent = p ? 'Home: 0/4' : '—';
+      document.getElementById(`crown-${col}`).textContent = p ? '0♛' : '';
     });
 
+    triggerSparks('#ffd54f');
     renderBoard();
     prepareTurn();
   }
@@ -637,21 +1074,19 @@
     if (gameOver) return;
     const curr = players[turnIdx];
 
-    // Highlight active player HUD
     ['red', 'green', 'yellow', 'blue'].forEach(col => {
       document.getElementById(`hud-${col}`).classList.toggle('active', curr.color === col);
     });
 
-    document.getElementById('turnTitle').textContent = `${curr.name}'s Turn (${curr.color.toUpperCase()})`;
-    document.getElementById('diceBtn').textContent = '🎲';
+    document.getElementById('turnTitle').textContent = `👑 ${curr.name}'s Turn (${curr.color.toUpperCase()})`;
 
     if (curr.isAI) {
       document.getElementById('diceBtn').disabled = true;
-      document.getElementById('logMsg').textContent = '🤖 Smart AI is thinking...';
-      setTimeout(() => rollDice(true), 700);
+      document.getElementById('logMsg').textContent = '🤖 Royal AI is rolling the dice...';
+      setTimeout(() => rollDice(true), 680);
     } else {
       document.getElementById('diceBtn').disabled = false;
-      document.getElementById('logMsg').textContent = 'Tap the dice to roll!';
+      document.getElementById('logMsg').textContent = 'Tap the 3D Crystal Dice to roll!';
     }
   }
 
@@ -661,20 +1096,22 @@
     if (curr.isAI && !fromAI) return;
 
     const diceBtn = document.getElementById('diceBtn');
+    const cube = document.getElementById('diceCube');
     diceBtn.disabled = true;
-    diceBtn.classList.add('rolling');
+    cube.classList.add('rolling');
     SFX.roll();
 
     setTimeout(() => {
-      diceBtn.classList.remove('rolling');
-      diceValue = Math.floor(Math.random() * 6) + 1;
-      diceBtn.textContent = DICE_FACES[diceValue];
+      cube.classList.remove('rolling');
+      diceValue = getFairDiceRoll();
+      setCubeFace(diceValue);
 
       if (diceValue === 6) {
         consecutiveSixes++;
         SFX.six();
+        triggerSparks('#ffd54f');
         if (consecutiveSixes === 3) {
-          document.getElementById('logMsg').textContent = `⚠️ Three 6s in a row! ${curr.name}'s turn skipped.`;
+          document.getElementById('logMsg').textContent = `⚠️ Triple 6! ${curr.name}'s turn skipped.`;
           consecutiveSixes = 0;
           setTimeout(nextTurn, 1000);
           return;
@@ -686,7 +1123,7 @@
       const validIndices = getValidTokens(curr, diceValue);
       if (validIndices.length === 0) {
         document.getElementById('logMsg').textContent = `Rolled ${diceValue} — No valid moves!`;
-        setTimeout(nextTurn, 950);
+        setTimeout(nextTurn, 920);
         return;
       }
 
@@ -695,18 +1132,16 @@
 
       if (curr.isAI) {
         const chosen = chooseBestAIMove(curr, validIndices, diceValue);
-        setTimeout(() => executeMove(chosen), 600);
+        setTimeout(() => executeMove(chosen), 580);
       } else if (validIndices.length === 1) {
-        // Auto-move if only 1 legal token can move
-        document.getElementById('logMsg').textContent = `Rolled ${diceValue} — Moving only available token...`;
-        setTimeout(() => executeMove(validIndices[0]), 450);
+        document.getElementById('logMsg').textContent = `Rolled ${diceValue} — Moving royal token...`;
+        setTimeout(() => executeMove(validIndices[0]), 440);
       } else {
-        document.getElementById('logMsg').textContent = `Rolled ${diceValue} — Tap a glowing token!`;
+        document.getElementById('logMsg').textContent = `Rolled ${diceValue} — Tap a glowing crown token!`;
       }
-    }, 380);
+    }, 420);
   }
 
-  // Step range: -1 = yard, 0..50 = outer track, 51..55 = home lane, 56 = finished home
   function getValidTokens(player, dice) {
     const valid = [];
     player.tokens.forEach((step, idx) => {
@@ -730,12 +1165,11 @@
       const step = aiPlayer.tokens[idx];
       const nextStep = step === -1 ? 0 : step + dice;
 
-      if (nextStep === 56) score += 100; // Reach home
-      if (step === -1 && dice === 6) score += 65; // Bring token out
+      if (nextStep === 56) score += 100;
+      if (step === -1 && dice === 6) score += 65;
 
       const targetGlobal = getGlobalTrackIndex(aiPlayer.color, nextStep);
       if (targetGlobal !== -1) {
-        // Check capture opportunity
         players.forEach(opp => {
           if (opp.color === aiPlayer.color) return;
           opp.tokens.forEach(oppStep => {
@@ -746,7 +1180,7 @@
         });
         if (SAFE_TRACK_INDICES.has(targetGlobal)) score += 35;
       }
-      score += nextStep * 0.5; // Prefer advancing lead token
+      score += nextStep * 0.5;
 
       if (score > bestScore) {
         bestScore = score;
@@ -768,7 +1202,7 @@
     if (oldStep === -1) {
       curr.tokens[tokenIdx] = 0;
       SFX.step();
-      statusText = `${curr.name} unlocked a token!`;
+      statusText = `${curr.name} unlocked a royal crown!`;
     } else {
       curr.tokens[tokenIdx] = oldStep + diceValue;
       SFX.step();
@@ -777,14 +1211,13 @@
 
     const newStep = curr.tokens[tokenIdx];
 
-    // Check Home Arrival
     if (newStep === 56) {
       SFX.home();
+      triggerSparks('#ffe082');
       bonusTurn = true;
-      statusText = `🎯 ${curr.name} got a token HOME! Bonus Roll!`;
+      statusText = `🎯 ${curr.name} reached the Royal Throne! Bonus Roll!`;
     }
 
-    // Check Opponent Capture
     const globalIdx = getGlobalTrackIndex(curr.color, newStep);
     if (globalIdx !== -1 && !SAFE_TRACK_INDICES.has(globalIdx)) {
       players.forEach(opp => {
@@ -793,25 +1226,26 @@
           if (getGlobalTrackIndex(opp.color, oppStep) === globalIdx) {
             opp.tokens[oIdx] = -1;
             SFX.cut();
+            triggerSparks('#ff2e55');
             bonusTurn = true;
-            statusText = `⚔️ BOOM! ${curr.name} captured ${opp.name}'s token!`;
+            statusText = `⚔️ CAPTURED! ${curr.name} eliminated ${opp.name}'s token!`;
           }
         });
       });
     }
 
-    // Update Home Score HUD
     const homeCount = curr.tokens.filter(s => s === 56).length;
     document.getElementById(`score-${curr.color}`).textContent = `Home: ${homeCount}/4`;
+    document.getElementById(`crown-${curr.color}`).textContent = `${homeCount}♛`;
 
     renderBoard();
 
-    // Check Win Condition
     if (homeCount === 4) {
       gameOver = true;
       SFX.win();
-      document.getElementById('turnTitle').textContent = `🏆 ${curr.name.toUpperCase()} WINS!`;
-      document.getElementById('logMsg').textContent = 'Match Complete! Tap Mode to play again.';
+      triggerSparks('#ffd54f');
+      document.getElementById('turnTitle').textContent = `🏆 ${curr.name.toUpperCase()} IS ROYAL CHAMPION!`;
+      document.getElementById('logMsg').textContent = 'Victory! Tap Mode to play again.';
       document.getElementById('diceBtn').disabled = true;
       return;
     }
@@ -819,9 +1253,9 @@
     document.getElementById('logMsg').textContent = statusText;
 
     if (bonusTurn) {
-      setTimeout(prepareTurn, 650);
+      setTimeout(prepareTurn, 620);
     } else {
-      setTimeout(nextTurn, 650);
+      setTimeout(nextTurn, 620);
     }
   }
 
@@ -832,10 +1266,8 @@
   }
 
   function renderBoard(movableIndices = []) {
-    // Clear existing tokens
     document.querySelectorAll('.token').forEach(t => t.remove());
 
-    // Render yard slots
     ['red', 'green', 'yellow', 'blue'].forEach(col => {
       const yardInner = document.getElementById(`yard-${col}`);
       yardInner.innerHTML = '';
@@ -851,7 +1283,7 @@
 
     players.forEach(p => {
       p.tokens.forEach((step, idx) => {
-        if (step === 56) return; // Finished in center home
+        if (step === 56) return;
 
         const tokenEl = document.createElement('div');
         tokenEl.className = `token ${p.color}`;
@@ -876,7 +1308,6 @@
     });
   }
 
-  // Initialize board on load
   initBoardGrid();
 </script>
 </body>
